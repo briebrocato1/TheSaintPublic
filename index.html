@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Saint App</title>
+    <link rel="icon" type="image/svg+xml" href="saint-halo-icon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <img class="site-icon" src="saint-halo-icon.svg" alt="" aria-hidden="true">
+          <div>
+            <p class="eyebrow">Daily activity log</p>
+            <h1>The Saint App</h1>
+            <p class="brand-tagline">Become Who You Are Meant To Be</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="fund-button" id="fundAppButton" type="button" aria-label="Fund the Saint App">
+            <span class="fund-button-icon" aria-hidden="true"></span>
+            <span>Fund the Saint App</span>
+          </button>
+          <aside class="quote-box" aria-label="Inspirational quote">
+            <p id="quoteText"></p>
+          </aside>
+          <div class="status-pill" id="saveStatus" aria-live="polite">Ready</div>
+        </div>
+      </header>
+
+      <nav class="app-nav" aria-label="The Saint App pages">
+        <button class="nav-link is-active" type="button" data-page-link="tracker">Tracker</button>
+        <button class="nav-link" type="button" data-page-link="dashboard">Dashboard</button>
+        <button class="nav-link" type="button" data-page-link="profile">Profile</button>
+        <button class="nav-link" type="button" data-page-link="community">Community</button>
+        <button class="nav-link promote-nav-link" type="button" data-page-link="promote">Promote</button>
+      </nav>
+
+      <section class="ad-banner" aria-label="Sponsored advertisements">
+        <article class="ad-slot university-ad">
+          <span>University Ad</span>
+          <strong>Service learning starts here</strong>
+          <p>Invite Saints to earn halos through campus ministry, volunteering, and community care.</p>
+        </article>
+
+        <article class="ad-slot nonprofit-ad">
+          <span>Non-Profit Ad</span>
+          <strong>Find hands ready to help</strong>
+          <p>Connect Saints with local missions, food drives, mentoring, and charitable works.</p>
+        </article>
+
+        <article class="ad-slot company-ad">
+          <span>Company Ad</span>
+          <strong>Sponsor everyday good</strong>
+          <p>Encourage teams and customers to protect the earth, serve others, and earn halos.</p>
+        </article>
+      </section>
+
+      <main class="layout page is-active" data-page="tracker">
+        <section class="workspace" aria-labelledby="trackerTitle">
+          <div class="controls">
+            <label class="field">
+              <span>Saint</span>
+              <input id="saintName" name="saintName" type="text" placeholder="Create Saint name on Profile" readonly>
+              <datalist id="saintList"></datalist>
+            </label>
+
+            <label class="field">
+              <span>Date</span>
+              <input id="trackDate" name="trackDate" type="date">
+            </label>
+
+            <label class="field notes-field">
+              <span>Notes</span>
+              <input id="dayNotes" name="dayNotes" type="text" placeholder="Optional daily note">
+            </label>
+          </div>
+
+          <div class="section-title-row">
+            <div>
+              <h2 id="trackerTitle">Choose Today's Halos</h2>
+              <p id="daySummary">0 halos earned</p>
+            </div>
+            <div class="actions" aria-label="Day actions">
+              <button class="button secondary" id="clearDay" type="button">Clear Day</button>
+              <button class="button secondary" id="exportCsv" type="button">Export CSV</button>
+              <button class="button primary" id="saveDay" type="button">Save Day</button>
+            </div>
+          </div>
+
+          <div class="halo-search-row">
+            <label class="field search-field">
+              <span>Search Existing Halos</span>
+              <input id="haloSearch" type="search" placeholder="Search by activity or category" autocomplete="off">
+            </label>
+            <p id="searchResultCount">Showing all halo options</p>
+          </div>
+
+          <div class="category-board" id="categoryBoard" aria-label="Activity categories"></div>
+        </section>
+
+        <aside class="summary-panel" aria-labelledby="summaryTitle">
+          <div class="metric-row">
+            <div>
+              <span class="metric-label">Today Halos</span>
+              <strong id="todayCount">0</strong>
+            </div>
+            <div>
+              <span class="metric-label">Total Halos</span>
+              <strong id="saintTotal">0</strong>
+            </div>
+          </div>
+
+          <section class="halo-panel" aria-labelledby="haloTitle">
+            <h2 id="haloTitle" class="icon-heading">
+              <span class="mini-halo" aria-hidden="true"></span>
+              Halo Targets
+            </h2>
+            <div class="goal-stack">
+              <div class="goal-card">
+                <div class="goal-heading">
+                  <span>Daily Halo Target</span>
+                  <strong id="dailyHaloCount">0 / 3</strong>
+                </div>
+                <div class="progress-track" aria-hidden="true">
+                  <span id="dailyHaloBar"></span>
+                </div>
+                <p id="dailyHaloMessage">3 halos to reach today.</p>
+              </div>
+
+              <div class="goal-card">
+                <div class="goal-heading">
+                  <span>Weekly Halo Target</span>
+                  <strong id="weeklyHaloCount">0 / 21</strong>
+                </div>
+                <div class="progress-track" aria-hidden="true">
+                  <span id="weeklyHaloBar"></span>
+                </div>
+                <p id="weeklyHaloMessage">21 halos to reach this week.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="invite-panel" aria-labelledby="inviteTitle">
+            <h2 id="inviteTitle">Encourage Saints</h2>
+            <textarea id="inviteMessage" rows="4" readonly></textarea>
+            <button class="button secondary" id="copyInvite" type="button">Copy Invite</button>
+          </section>
+
+          <section aria-labelledby="summaryTitle">
+            <h2 id="summaryTitle">Halos Today</h2>
+            <ul class="selected-list" id="selectedList"></ul>
+          </section>
+
+          <section aria-labelledby="historyTitle">
+            <h2 id="historyTitle">Recent Days</h2>
+            <div class="history-list" id="historyList"></div>
+          </section>
+        </aside>
+      </main>
+
+      <main class="page page-panel" data-page="dashboard" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Yearly halo progress</p>
+            <h2>Dashboard</h2>
+          </div>
+          <span class="status-pill" id="dashboardSaint">No Saint selected</span>
+        </div>
+
+        <section class="dashboard-grid" aria-label="Dashboard goal progress">
+          <article class="goal-card">
+            <div class="goal-heading">
+              <span>Today</span>
+              <strong id="dashboardDailyCount">0 / 3</strong>
+            </div>
+            <div class="progress-track status-yellow" id="dashboardDailyTrack" aria-hidden="true">
+              <span id="dashboardDailyBar"></span>
+            </div>
+            <p id="dashboardDailyMessage">3 halos to reach today.</p>
+          </article>
+
+          <article class="goal-card">
+            <div class="goal-heading">
+              <span>This Week</span>
+              <strong id="dashboardWeeklyCount">0 / 21</strong>
+            </div>
+            <div class="progress-track status-yellow" id="dashboardWeeklyTrack" aria-hidden="true">
+              <span id="dashboardWeeklyBar"></span>
+            </div>
+            <p id="dashboardWeeklyMessage">21 halos to reach this week.</p>
+          </article>
+
+          <article class="wide-goal-card">
+            <div class="goal-heading">
+              <span>Year Progress</span>
+              <strong id="yearlyHaloCount">0 / 1092</strong>
+            </div>
+            <div class="progress-track status-yellow" id="yearlyProgressTrack" aria-hidden="true">
+              <span id="yearlyHaloBar"></span>
+            </div>
+            <p id="yearlyHaloMessage">Progress turns green when the yearly goal is at least 60% achieved.</p>
+          </article>
+
+          <article class="goal-card service-hours-card">
+            <div class="goal-heading">
+              <span>Community Service Hours</span>
+            </div>
+            <div class="service-hours-summary">
+              <div>
+                <span>Community Hours Earned Total</span>
+                <strong id="communityServiceTotalHours">0</strong>
+              </div>
+              <div>
+                <span>Community Hours Earned This Year</span>
+                <strong id="communityServiceYearHours">0</strong>
+              </div>
+            </div>
+            <p id="communityServiceMessage">0 hours logged all time.</p>
+            <button class="button secondary service-export-button" id="exportServiceHoursCsv" type="button">Export Service Hours CSV</button>
+          </article>
+        </section>
+
+        <section class="page-section top-activities-section" aria-labelledby="topActivitiesTitle">
+          <h2 id="topActivitiesTitle">Top 3 Activities</h2>
+          <div class="top-activity-list" id="topActivitiesList"></div>
+        </section>
+
+        <section class="page-section" aria-labelledby="monthlyTitle">
+          <h2 id="monthlyTitle">Monthly Halos</h2>
+          <div class="monthly-list" id="monthlyProgress"></div>
+        </section>
+      </main>
+
+      <main class="page page-panel" data-page="profile" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Saint settings</p>
+            <h2>Profile</h2>
+          </div>
+          <span class="status-pill" id="profileSaint">No Saint selected</span>
+        </div>
+
+        <section class="profile-grid">
+          <article class="settings-panel" aria-labelledby="saintNameTitle">
+            <h2 id="saintNameTitle">Create Saint Name</h2>
+            <div class="profile-fields single-field">
+              <label class="field">
+                <span>Saint Name</span>
+                <input id="profileSaintName" type="text" list="saintList" placeholder="Enter Saint name" autocomplete="off">
+              </label>
+            </div>
+            <button class="button primary" id="saveSaintName" type="button">Save Saint Name</button>
+          </article>
+
+          <article class="settings-panel" aria-labelledby="goalSettingsTitle">
+            <h2 id="goalSettingsTitle">Manage Halo Goals</h2>
+            <div class="profile-fields">
+              <label class="field">
+                <span>Daily Halo Goal</span>
+                <input id="dailyGoalInput" type="number" min="1" max="99" step="1">
+              </label>
+
+              <label class="field">
+                <span>Weekly Halo Goal</span>
+                <input id="weeklyGoalInput" type="number" min="1" max="999" step="1">
+              </label>
+            </div>
+            <button class="button primary" id="saveGoals" type="button">Save Goals</button>
+          </article>
+
+          <article class="settings-panel" aria-labelledby="profileTypeTitle">
+            <h2 id="profileTypeTitle">Profile Type</h2>
+            <div class="profile-type-groups" id="profileTypeOptions">
+              <section class="profile-type-group" aria-labelledby="trackGoodDeedsTitle">
+                <h3 id="trackGoodDeedsTitle">I Want to Track my Good Deeds</h3>
+                <div class="profile-type-grid">
+                  <label class="type-option">
+                    <input type="checkbox" value="Saint in Training">
+                    <span>Saint in Training</span>
+                  </label>
+                </div>
+              </section>
+
+              <section class="profile-type-group" aria-labelledby="postEventsTitle">
+                <h3 id="postEventsTitle">I Want to Post Events &amp; Find Saints</h3>
+                <div class="profile-type-grid">
+                  <label class="type-option">
+                    <input type="checkbox" value="Non-Profit">
+                    <span>Non-Profit</span>
+                  </label>
+
+                  <label class="type-option">
+                    <input type="checkbox" value="Educational">
+                    <span>Educational</span>
+                  </label>
+
+                  <label class="type-option">
+                    <input type="checkbox" value="Religious Institution">
+                    <span>Religious Institution</span>
+                  </label>
+
+                  <label class="type-option">
+                    <input type="checkbox" value="Organization">
+                    <span>Organization</span>
+                  </label>
+                </div>
+              </section>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <main class="page page-panel" data-page="community" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Invite and encourage</p>
+            <h2>Community</h2>
+          </div>
+          <span class="status-pill" id="communitySaint">No Saint selected</span>
+        </div>
+
+        <section class="community-grid">
+          <article class="settings-panel invite-panel-card">
+            <h2>Invite Others</h2>
+            <textarea id="communityInviteMessage" rows="3" readonly></textarea>
+            <button class="button secondary" id="copyCommunityInvite" type="button">Copy Invite</button>
+          </article>
+
+          <article class="settings-panel">
+            <h2>Community Halo Board</h2>
+            <div class="community-list" id="communityList"></div>
+          </article>
+
+          <article class="settings-panel">
+            <h2>Group Challenges</h2>
+            <div class="challenge-list">
+              <div><strong>3-a-Day Halo Challenge</strong><span>Invite three Saints to earn three halos today.</span></div>
+              <div><strong>21-Halo Week</strong><span>Encourage a group to reach 21 halos together this week.</span></div>
+              <div><strong>Service Circle</strong><span>Choose one charitable work and invite another Saint to join.</span></div>
+            </div>
+          </article>
+
+          <article class="settings-panel community-wide-panel" aria-labelledby="communityPostedEventsTitle">
+            <h2 id="communityPostedEventsTitle">Posted Events &amp; Opportunities</h2>
+            <div class="community-event-search">
+              <label class="field">
+                <span>Search Events by State</span>
+                <input id="communityEventStateSearch" type="search" placeholder="Enter state" autocomplete="off">
+              </label>
+              <p id="communityEventStateResult">Showing all posted events</p>
+            </div>
+            <div class="promotion-list" id="communityPromotionList"></div>
+          </article>
+
+          <article class="settings-panel community-wide-panel" aria-labelledby="opportunitiesTitle">
+            <h2 id="opportunitiesTitle">Find Opportunities</h2>
+            <div class="profile-fields">
+              <label class="field">
+                <span>Opportunity Type</span>
+                <select id="opportunityType">
+                  <option value="All">All</option>
+                  <option value="Local">Local</option>
+                  <option value="Virtual">Virtual</option>
+                  <option value="Family Friendly">Family Friendly</option>
+                  <option value="Group">Group</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Category</span>
+                <select id="opportunityCategory">
+                  <option value="All">All Categories</option>
+                </select>
+              </label>
+            </div>
+            <div class="opportunity-list" id="profileOpportunityList"></div>
+          </article>
+        </section>
+      </main>
+
+      <main class="page page-panel" data-page="promote" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Post events and opportunities</p>
+            <h2>Promote</h2>
+          </div>
+          <span class="status-pill" id="promoteSaint">No Saint selected</span>
+        </div>
+
+        <section class="promote-grid">
+          <article class="settings-panel" aria-labelledby="promotionFormTitle">
+            <h2 id="promotionFormTitle">Create Event or Opportunity</h2>
+            <form class="promotion-form" id="promotionForm">
+              <div class="promotion-fields">
+                <label class="field">
+                  <span>Event Name</span>
+                  <input id="promotionEventName" type="text" placeholder="Food pantry shift" required>
+                </label>
+
+                <label class="field">
+                  <span>Organization Name</span>
+                  <input id="promotionOrganization" type="text" placeholder="Optional">
+                </label>
+
+                <label class="field">
+                  <span>Event Type</span>
+                  <select id="promotionEventType" required>
+                    <option value="In-Person">In-Person</option>
+                    <option value="Virtual">Virtual</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Start Date</span>
+                  <input id="promotionStartDate" type="date" required>
+                </label>
+
+                <label class="field">
+                  <span>Start Time</span>
+                  <input id="promotionStartTime" type="time" required>
+                </label>
+
+                <label class="field">
+                  <span>End Date</span>
+                  <input id="promotionEndDate" type="date" required>
+                </label>
+
+                <label class="field">
+                  <span>End Time</span>
+                  <input id="promotionEndTime" type="time" required>
+                </label>
+
+                <label class="field">
+                  <span>Duration</span>
+                  <input id="promotionDuration" type="text" placeholder="Calculated automatically" readonly>
+                </label>
+
+                <label class="field">
+                  <span>Age</span>
+                  <select id="promotionAge" required>
+                    <option value="All ages">All ages</option>
+                    <option value="8 and above">8 and above</option>
+                    <option value="12 and above">12 and above</option>
+                    <option value="18 and above">18 and above</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Location</span>
+                  <input id="promotionLocation" type="text" placeholder="Parish hall or street address" required>
+                </label>
+
+                <label class="field">
+                  <span>City</span>
+                  <input id="promotionCity" type="text" placeholder="City" required>
+                </label>
+
+                <label class="field">
+                  <span>State</span>
+                  <input id="promotionState" type="text" placeholder="State" required>
+                </label>
+
+                <label class="field">
+                  <span># of People Needed</span>
+                  <input id="promotionPeople" type="number" min="1" step="1" placeholder="Optional">
+                </label>
+
+                <label class="field">
+                  <span>Link to Event</span>
+                  <input id="promotionLink" type="url" placeholder="https://example.com">
+                </label>
+
+                <label class="field promotion-notes-field">
+                  <span>Notes</span>
+                  <textarea id="promotionNotes" rows="3" placeholder="Add a few helpful details"></textarea>
+                </label>
+              </div>
+
+              <div class="promotion-form-actions">
+                <button class="button primary" id="promotionSubmitButton" type="submit">Create Event</button>
+                <button class="button secondary" id="cancelPromotionEdit" type="button" hidden>Cancel Edit</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="settings-panel" aria-labelledby="postedEventsTitle">
+            <h2 id="postedEventsTitle">Posted Events &amp; Opportunities</h2>
+            <div class="promotion-list" id="promoteEventList"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <template id="categoryTemplate">
+      <section class="category-column">
+        <h3></h3>
+        <div class="activity-list"></div>
+      </section>
+    </template>
+
+    <template id="activityTemplate">
+      <label class="activity-option">
+        <input type="checkbox">
+        <span></span>
+      </label>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
